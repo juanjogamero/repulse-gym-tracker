@@ -11,6 +11,12 @@
       "rev": "2786aefa4b36a08faeca8114e0d1eb0af3ef6732",
       "license": "CC0 1.0",
       "url": "https://github.com/MarvinNazari/exercise-images"
+    },
+    "a": {
+      "repo": "AlexMollard/Open-Exercise-Art",
+      "rev": "0f11ea4680746970e58b83448cdcdb64e4fc2793",
+      "license": "CC BY-SA 4.0",
+      "url": "https://github.com/AlexMollard/Open-Exercise-Art"
     }
   },
   "entries": {
@@ -41,6 +47,18 @@
         {
           "pose": "end",
           "path": "images/plate-loaded-incline-chest-press/end.webp"
+        }
+      ]
+    },
+    "102": {
+      "provider": "a",
+      "slug": "decline-chest-press",
+      "name": "Decline Chest Press",
+      "images": [
+        {
+          "pose": "main",
+          "path": "svg/decline-chest-press.svg",
+          "sha256": "1f9341e3178b6aac6671c980d41f3b75bff4c28da0ce6b361e40071240ca2746"
         }
       ]
     },
@@ -75,17 +93,17 @@
       ]
     },
     "109": {
-      "provider": "c",
-      "slug": "dumbbell-decline-press",
-      "name": "Dumbbell Decline Press",
+      "provider": "r",
+      "slug": "decline-bench-press",
+      "name": "Press de Banca Declinado",
       "images": [
         {
           "pose": "start",
-          "path": "images/dumbbell-decline-press/start.webp"
+          "path": "images/flat/decline-bench-press-start.webp"
         },
         {
-          "pose": "end",
-          "path": "images/dumbbell-decline-press/end.webp"
+          "pose": "peak",
+          "path": "images/flat/decline-bench-press-peak.webp"
         }
       ]
     },
@@ -494,6 +512,21 @@
         }
       ]
     },
+    "144": {
+      "provider": "r",
+      "slug": "bent-over-db-row",
+      "name": "Remo con Mancuernas Inclinado",
+      "images": [
+        {
+          "pose": "start",
+          "path": "images/flat/bent-over-db-row-start.webp"
+        },
+        {
+          "pose": "peak",
+          "path": "images/flat/bent-over-db-row-peak.webp"
+        }
+      ]
+    },
     "145": {
       "provider": "r",
       "slug": "chest-supported-db-row",
@@ -641,6 +674,21 @@
         {
           "pose": "peak",
           "path": "images/flat/one-arm-seated-cable-row-peak.webp"
+        }
+      ]
+    },
+    "157": {
+      "provider": "r",
+      "slug": "straight-arm-pulldown",
+      "name": "Jalón con Brazos Rectos",
+      "images": [
+        {
+          "pose": "start",
+          "path": "images/flat/straight-arm-pulldown-start.webp"
+        },
+        {
+          "pose": "peak",
+          "path": "images/flat/straight-arm-pulldown-peak.webp"
         }
       ]
     },
@@ -1319,6 +1367,18 @@
         }
       ]
     },
+    "212": {
+      "provider": "a",
+      "slug": "one-arm-dumbbell-skull-crusher",
+      "name": "One-Arm Dumbbell Skull Crusher",
+      "images": [
+        {
+          "pose": "main",
+          "path": "svg/one-arm-dumbbell-skull-crusher.svg",
+          "sha256": "a5a32808241158073a73a5173ca1fe8442a141c26b0674b5d9370956b65d6bc4"
+        }
+      ]
+    },
     "213": {
       "provider": "r",
       "slug": "cable-curl",
@@ -1335,17 +1395,17 @@
       ]
     },
     "214": {
-      "provider": "c",
-      "slug": "rope-hammer-curl",
-      "name": "Rope Hammer Curl",
+      "provider": "r",
+      "slug": "cable-hammer-curl",
+      "name": "Curl de Martillo en Cable",
       "images": [
         {
           "pose": "start",
-          "path": "images/rope-hammer-curl/start.webp"
+          "path": "images/flat/cable-hammer-curl-start.webp"
         },
         {
-          "pose": "end",
-          "path": "images/rope-hammer-curl/end.webp"
+          "pose": "peak",
+          "path": "images/flat/cable-hammer-curl-peak.webp"
         }
       ]
     },
@@ -1361,6 +1421,30 @@
         {
           "pose": "end",
           "path": "images/single-arm-cable-curl/end.webp"
+        }
+      ]
+    },
+    "217": {
+      "provider": "a",
+      "slug": "high-cable-curl",
+      "name": "High Cable Curl",
+      "images": [
+        {
+          "pose": "main",
+          "path": "svg/high-cable-curl.svg",
+          "sha256": "2568a7b188592fde3f66e7baffed8b060f544fa54156e53250a0816e6617353a"
+        }
+      ]
+    },
+    "218": {
+      "provider": "a",
+      "slug": "rope-triceps-pushdown",
+      "name": "Rope Triceps Pushdown",
+      "images": [
+        {
+          "pose": "main",
+          "path": "svg/rope-triceps-pushdown.svg",
+          "sha256": "e2023316cafcbe29fa8428729ed727729e21007fa0444a869dbed6c128e0fe78"
         }
       ]
     },
@@ -1406,6 +1490,18 @@
         {
           "pose": "peak",
           "path": "images/flat/cable-overhead-tricep-extension-peak.webp"
+        }
+      ]
+    },
+    "222": {
+      "provider": "a",
+      "slug": "reverse-grip-triceps-pushdown",
+      "name": "Reverse-Grip Triceps Pushdown",
+      "images": [
+        {
+          "pose": "main",
+          "path": "svg/reverse-grip-triceps-pushdown.svg",
+          "sha256": "cf763d4cbd1f9d8de03db8e2e98f843e186302e763ab75b2e5c75cf3261ce8d6"
         }
       ]
     },
@@ -1829,6 +1925,18 @@
         }
       ]
     },
+    "257": {
+      "provider": "a",
+      "slug": "walking-lunge",
+      "name": "Walking Lunge",
+      "images": [
+        {
+          "pose": "main",
+          "path": "svg/walking-lunge.svg",
+          "sha256": "9606de9969fce1004c366b0ef76f22543230f55b543efb8826974f6416be9210"
+        }
+      ]
+    },
     "258": {
       "provider": "r",
       "slug": "reverse-lunge",
@@ -1841,6 +1949,18 @@
         {
           "pose": "peak",
           "path": "images/flat/reverse-lunge-peak.webp"
+        }
+      ]
+    },
+    "259": {
+      "provider": "a",
+      "slug": "dumbbell-lateral-lunge",
+      "name": "Dumbbell Lateral Lunge",
+      "images": [
+        {
+          "pose": "main",
+          "path": "svg/dumbbell-lateral-lunge.svg",
+          "sha256": "892b2e08857d5245df42a30a8753c6e1b2167f5d2ec233ed4a7520739a146f76"
         }
       ]
     },
@@ -1904,6 +2024,18 @@
         }
       ]
     },
+    "264": {
+      "provider": "a",
+      "slug": "dumbbell-glute-bridge",
+      "name": "Dumbbell Glute Bridge",
+      "images": [
+        {
+          "pose": "main",
+          "path": "svg/dumbbell-glute-bridge.svg",
+          "sha256": "076643055fe4c085ff69ff41296aabfd28193853091d32031f1613e6958cbf59"
+        }
+      ]
+    },
     "265": {
       "provider": "r",
       "slug": "dumbbell-calf-raise",
@@ -1961,6 +2093,21 @@
         {
           "pose": "peak",
           "path": "images/flat/pause-squat-peak.webp"
+        }
+      ]
+    },
+    "269": {
+      "provider": "r",
+      "slug": "sumo-squat",
+      "name": "Sentadilla Sumo",
+      "images": [
+        {
+          "pose": "start",
+          "path": "images/flat/sumo-squat-start.webp"
+        },
+        {
+          "pose": "peak",
+          "path": "images/flat/sumo-squat-peak.webp"
         }
       ]
     },
@@ -2145,17 +2292,17 @@
       ]
     },
     "284": {
-      "provider": "c",
+      "provider": "r",
       "slug": "cable-kickback",
-      "name": "Cable Glute Kickback",
+      "name": "Patada Trasera de Glúteos en Cable",
       "images": [
         {
           "pose": "start",
-          "path": "images/cable-kickback/start.webp"
+          "path": "images/flat/cable-kickback-start.webp"
         },
         {
-          "pose": "end",
-          "path": "images/cable-kickback/end.webp"
+          "pose": "peak",
+          "path": "images/flat/cable-kickback-peak.webp"
         }
       ]
     },
@@ -2171,6 +2318,18 @@
         {
           "pose": "end",
           "path": "images/standing-cable-hip-abduction/end.webp"
+        }
+      ]
+    },
+    "286": {
+      "provider": "a",
+      "slug": "cable-standing-hip-adduction",
+      "name": "Cable Standing Hip Adduction",
+      "images": [
+        {
+          "pose": "main",
+          "path": "svg/cable-standing-hip-adduction.svg",
+          "sha256": "cfb179dc1ce2c6562c070ef8ec7c09c6763bc94a7eb70360e1d48e6d59de8d00"
         }
       ]
     },
@@ -2512,6 +2671,18 @@
         {
           "pose": "peak",
           "path": "images/flat/dumbbell-side-bend-peak.webp"
+        }
+      ]
+    },
+    "315": {
+      "provider": "a",
+      "slug": "weighted-russian-twist",
+      "name": "Weighted Russian Twist",
+      "images": [
+        {
+          "pose": "main",
+          "path": "svg/weighted-russian-twist.svg",
+          "sha256": "00c6c28659da277fd4fe200d2c8a0e1348e0bdae2ca4868dc57959fea085e3d9"
         }
       ]
     },

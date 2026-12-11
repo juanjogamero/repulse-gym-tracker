@@ -107,3 +107,13 @@ p,small,span{overflow-wrap:anywhere}
 @media(min-width:721px){.main{padding:34px 40px 65px}.screen{max-width:760px}.nav button.selected{background:var(--soft);border-color:transparent}.nav button.selected svg{color:var(--accentText)}.home-launch{padding:26px}.home-launch .primary{max-width:360px}.timer{bottom:16px}#screen>.editor-actions{bottom:0}}
 @media(max-width:360px){.main{padding-left:12px;padding-right:12px}.bottom button{font-size:10px}.sethead,.setrow{grid-template-columns:26px minmax(42px,1fr) minmax(43px,.9fr) minmax(43px,.9fr) 44px;gap:4px}.setrow input{font-size:17px}.timer{gap:4px;padding:8px}.timer button{padding:6px;font-size:12px}.routine .routine-actions button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/* 0.10.2 — un tratamiento monocromático uniforme, sin alterar fotos personales. */
+.media.visual:not(.art-personal),.visual-pair:not(.art-personal) .pose{background:#e8e9e7;border-color:#747c74}
+.media.visual:not(.art-personal) img,.visual-pair:not(.art-personal) img{filter:grayscale(1);object-fit:contain;object-position:center}
+.media.visual.art-cc0 img,.visual-pair.art-cc0 img{filter:grayscale(1) invert(1)}
+.media.visual.art-line img,.visual-pair.art-line img{padding:7%;filter:grayscale(1)}
+.media.visual.failed,.visual-pair .pose.failed{background:var(--panel)}
+.update-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:8px;margin:0 0 16px;font-size:13px}
+.update-notice[hidden]{display:none}.update-notice button{background:var(--accent);color:var(--ink);border-color:var(--accent);font-size:13px}
+@media(max-width:720px){.mobilehead{padding-top:calc(12px + env(safe-area-inset-top,0px))}}
