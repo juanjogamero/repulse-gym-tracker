@@ -1,6 +1,6 @@
 # REPULSE | Gym Tracker
 
-Beta de evaluación v0.10 (candidato mobile-first). Aplicación estática local-first en español, gratuita y sin backend. [Abrir REPULSE](https://juanjogamero.github.io/repulse-gym-tracker/).
+Beta de evaluación v0.10.2. Aplicación estática local-first en español, gratuita y sin backend. [Abrir REPULSE](https://juanjogamero.github.io/repulse-gym-tracker/).
 
 ## Código
 - index.html y styles.css: estructura e interfaz.
@@ -28,3 +28,6 @@ Interfaz móvil con jerarquía de acciones, navegación inferior con estado acti
 
 ### v0.10.1 — renovación visual del catálogo
 193 nuevas referencias específicas de RepDB y Open Exercise Illustrations (CC0 1.0), seleccionadas por variante y equipo; 34 fichas RepDB previas conservadas. Recursos originales, no derivados mediante IA. Fuentes, revisiones y correspondencia en media-sources.json. Los archivos WebP se preparan en CI con `node scripts/build-exercise-images.cjs` (Node 22, conexión necesaria únicamente para esta compilación), se sirven desde el propio dominio y se cachean para uso offline. Antes de probar localmente ejecutar ese mismo comando. Se mantienen los esquemas provisionales para las variantes sin correspondencia específica y se indica la renovación pendiente. Las imágenes son orientativas y requieren revisión profesional de técnica; no equivalen a validación clínica. Sin cambios en los identificadores, almacenamiento ni datos personales.
+
+### v0.10.2 — color y actualización
+240 de 262 referencias detalladas; 22 esquemas pendientes. 13 nuevas correspondencias, tres fuentes CC0 sustituidas por RepDB para reducir variación; se mantiene la distinción de ejercicios con IDs propios aunque dos movimientos sean equivalentes. Presentación monocromática en catálogo, rutina y ficha; fotos personales intactas. Open Exercise Art / Alex Mollard: https://github.com/AlexMollard/Open-Exercise-Art, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/, SVG originales con hash fijado, presentación monocromática, licencia de las ilustraciones conservada. Las ilustraciones de las distintas fuentes no tienen todavía idéntica anatomía artística. Versión visible desde atributo data-version y aviso de actualización sin recarga forzada; activación de caché solo tras descarga completa, guardado confirmado antes de recargar. Sin cambios en esquema, origen ni claves.
