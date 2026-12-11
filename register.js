@@ -1,0 +1,1 @@
+if("serviceWorker" in navigator && window.isSecureContext){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(reg=>reg.update().catch(()=>{})).catch(e=>console.warn("REPULSE: offline no disponible",e)));}
