@@ -18,12 +18,14 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
+      - name: Build selected exercise illustrations
+        run: node scripts/build-exercise-images.cjs
       - name: Validate static app and cache
         run: |
           python - <<'PY'
           import json, pathlib
           root=pathlib.Path('.')
-          public=['index.html','manifest.webmanifest','sw.js','icon-192.png','icon-512.png','styles.css','core.js','catalog.js','storage.js','app.js','register.js','exercise-media-a.js','exercise-media-b.js','exercise-media-c.js','exercise-media-d.js','exercise-media-e.js','training.js','.nojekyll']
+          public=['index.html','manifest.webmanifest','sw.js','icon-192.png','icon-512.png','styles.css','core.js','catalog.js','storage.js','app.js','register.js','exercise-media-a.js','exercise-media-b.js','exercise-media-c.js','exercise-media-d.js','exercise-media-e.js','exercise-media-f.js','media-cache.js','training.js','.nojekyll']
           assert all((root/p).is_file() for p in public)
           m=json.loads((root/'manifest.webmanifest').read_text())
           assert m['start_url']=='./' and m['scope']=='./'
@@ -31,7 +33,7 @@ jobs:
           sw=(root/'sw.js').read_text()
           assert all('./'+p in sw for p in public if p not in ['sw.js','.nojekyll'])
           PY
-          for file in core.js catalog.js storage.js app.js register.js sw.js exercise-media-a.js exercise-media-b.js exercise-media-c.js exercise-media-d.js exercise-media-e.js training.js; do node --check "$file"; done
+          for file in core.js catalog.js storage.js app.js register.js sw.js exercise-media-a.js exercise-media-b.js exercise-media-c.js exercise-media-d.js exercise-media-e.js exercise-media-f.js media-cache.js training.js; do node --check "$file"; done
       - name: Unit regression tests
         run: node --test tests/core.test.cjs
       - name: Install browser test dependencies
@@ -50,10 +52,16 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Build selected exercise illustrations
+        run: node scripts/build-exercise-images.cjs
       - name: Prepare public files
         run: |
           mkdir -p _site
-          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png .nojekyll styles.css core.js catalog.js storage.js app.js register.js exercise-media-a.js exercise-media-b.js exercise-media-c.js exercise-media-d.js exercise-media-e.js training.js _site/
+          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png .nojekyll styles.css core.js catalog.js storage.js app.js register.js exercise-media-a.js exercise-media-b.js exercise-media-c.js exercise-media-d.js exercise-media-e.js exercise-media-f.js media-cache.js training.js _site/
+          cp -r media _site/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

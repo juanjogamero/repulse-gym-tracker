@@ -25,3 +25,6 @@ Exercise data by [RepDB (repdb.co)](https://repdb.co), [Free Tier License v1.0](
 
 ## Diseño 0.10
 Interfaz móvil con jerarquía de acciones, navegación inferior con estado activo, campos numéricos de 46 px, listas compactas, buscador de ejercicios al editar rutinas y confirmación de eliminación de series completadas. Sin cambios en esquema ni origen. Referencia funcional: https://www.hevyapp.com/features/track-workouts/; diseño propio, sin copiar recursos.
+
+### v0.10.1 — renovación visual del catálogo
+193 nuevas referencias específicas de RepDB y Open Exercise Illustrations (CC0 1.0), seleccionadas por variante y equipo; 34 fichas RepDB previas conservadas. Recursos originales, no derivados mediante IA. Fuentes, revisiones y correspondencia en media-sources.json. Los archivos WebP se preparan en CI con `node scripts/build-exercise-images.cjs` (Node 22, conexión necesaria únicamente para esta compilación), se sirven desde el propio dominio y se cachean para uso offline. Antes de probar localmente ejecutar ese mismo comando. Se mantienen los esquemas provisionales para las variantes sin correspondencia específica y se indica la renovación pendiente. Las imágenes son orientativas y requieren revisión profesional de técnica; no equivalen a validación clínica. Sin cambios en los identificadores, almacenamiento ni datos personales.
