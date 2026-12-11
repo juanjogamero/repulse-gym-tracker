@@ -209,21 +209,6 @@
         }
       ]
     },
-    "119": {
-      "provider": "r",
-      "slug": "cable-fly",
-      "name": "Aperturas con Cable",
-      "images": [
-        {
-          "pose": "start",
-          "path": "images/flat/cable-fly-start.webp"
-        },
-        {
-          "pose": "peak",
-          "path": "images/flat/cable-fly-peak.webp"
-        }
-      ]
-    },
     "120": {
       "provider": "r",
       "slug": "cable-chest-press",
@@ -1379,7 +1364,7 @@
         }
       ]
     },
-    "218": {
+    "219": {
       "provider": "r",
       "slug": "tricep-pushdown",
       "name": "Jalón de Tríceps en Cable",
