@@ -36,6 +36,7 @@ const groupDefs=[
 ['shrug',[317,319,320],['trapezius'],['forearm_flexors']],
 ['carry',[318],['forearm_flexors','trapezius'],['rectus_abdominis','obliques']],
 ['swing',[321,323],['gluteus_maximus','hamstrings'],['erector_spinae','quadriceps']],
+['getup',[326],['anterior_deltoid','obliques','gluteus_maximus'],['quadriceps','triceps_brachii','transverse_abdominis']],
 ['bandPress',[328],['pectoralis_major'],['anterior_deltoid','triceps_brachii']],
 ['cardio',[333,334,335,336,337,338,339,340,341,342,407],[],[]]];
 const groupsById=new Map(groupDefs.flatMap(([key,ids,p,s])=>ids.map(id=>[id,{key,ids,p,s}])));
