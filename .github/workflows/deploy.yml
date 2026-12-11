@@ -1,0 +1,49 @@
+name: REPULSE - GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Validate static app
+        run: |
+          python - <<'PY'
+          import json, pathlib, re
+          root = pathlib.Path('.')
+          required = ['index.html','manifest.webmanifest','sw.js','icon-192.png','icon-512.png','.nojekyll']
+          assert all((root / p).is_file() for p in required)
+          m = json.loads((root / 'manifest.webmanifest').read_text())
+          assert m['start_url'] == './' and m['scope'] == './'
+          assert all((root / i['src']).is_file() for i in m['icons'])
+          scripts = re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>', (root/'index.html').read_text(), re.S)
+          assert scripts
+          for i, script in enumerate(scripts):
+              pathlib.Path('/tmp/repulse-check-'+str(i)+'.js').write_text(script)
+          PY
+          for file in /tmp/repulse-check-*.js; do node --check "$file"; done
+          node --check sw.js
+          mkdir -p _site
+          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png .nojekyll _site/
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
