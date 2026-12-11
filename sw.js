@@ -1,5 +1,5 @@
 const PREFIX='repulse-shell:'+self.registration.scope+':';
-const CACHE=PREFIX+'v0.10-mobile-r1';
+const CACHE=PREFIX+'v0.10.1-media-r1';
 const shell=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./styles.css','./core.js','./catalog.js','./storage.js','./app.js','./register.js','./exercise-media-a.js','./exercise-media-b.js','./exercise-media-c.js','./exercise-media-d.js','./exercise-media-e.js','./training.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(shell.map(path=>new Request(path,{cache:'reload'}))))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
