@@ -1,12 +1,21 @@
 # REPULSE | Gym Tracker
 
-Beta de evaluación v0.7. Plataforma gratuita de gestión y seguimiento de entrenamientos de gimnasio en español. Rutinas ilimitadas, biblioteca ilustrada, estadísticas avanzadas y PWA.
+Beta de evaluación v0.8. Aplicación estática local-first en español, gratuita y sin backend. [Abrir REPULSE](https://juanjogamero.github.io/repulse-gym-tracker/).
+
+## Código
+- index.html y styles.css: estructura e interfaz.
+- catalog.js: ilustraciones y fichas originales (250 ejercicios, revisión técnica pendiente).
+- core.js: validación, estadísticas y lógica pura.
+- storage.js: persistencia, detección de conflictos y copias.
+- app.js: flujos de aplicación.
+- sw.js, register.js, manifest.webmanifest: PWA.
+- tests/: regresión Node y navegador.
+
+## Pruebas
+Node 22: `node --test tests/core.test.cjs`. Para ejecutar navegador: `npm install --no-save --package-lock=false playwright@1.51.1`, `npx playwright install chromium webkit` y `node tests/browser.cjs`. CI ejecuta pruebas antes de publicar main.
+
+## Datos
+Se conservan origen, claves, IDB repulse-local/state/current y esquema 2. La revisión de escritura es un campo adicional compatible. IndexedDB es prioritaria, localStorage es espejo/respaldo. Conflictos detectados detienen guardados: exportar cambios sin guardar y cerrar/reabrir. No hay sincronización entre dispositivos ni cifrado adicional. No subir copias, fotos, datos privados ni credenciales al repositorio.
 
 ## Estado
-Candidato estático de la v0.7. No es una versión estable. Pendiente validar IndexedDB real, copias restaurables, instalación, offline, accesibilidad y revisión técnica de ejercicios. No sincroniza entre dispositivos. No incluir datos personales, fotografías, backups o credenciales en Git.
-
-## Uso local
-Servir los archivos desde un servidor HTTP local (por ejemplo, `python -m http.server 8000`). El service worker del candidato se registra en HTTPS; verificar instalación en GitHub Pages.
-
-## Despliegue
-GitHub Pages, rama main. Consultar Actions y Settings > Pages para comprobar publicación. Mantener el origen de la aplicación para conservar los registros del navegador. Antes de actualizar, exportar una copia privada.
+Beta; pendiente validación manual de actualización, estrés de cuota, otros dispositivos, accesibilidad y revisión de precisión técnica de cada ejercicio. La PWA no es garantía de copia remota. Conserva copias de seguridad independientes.

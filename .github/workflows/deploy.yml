@@ -1,49 +1,61 @@
 name: REPULSE - GitHub Pages
 on:
   push:
-    branches: [main]
+    branches: [main, 'qa/**']
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: repulse-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate static app and cache
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          root=pathlib.Path('.')
+          public=['index.html','manifest.webmanifest','sw.js','icon-192.png','icon-512.png','styles.css','core.js','catalog.js','storage.js','app.js','register.js','.nojekyll']
+          assert all((root/p).is_file() for p in public)
+          m=json.loads((root/'manifest.webmanifest').read_text())
+          assert m['start_url']=='./' and m['scope']=='./'
+          assert all((root/i['src']).is_file() for i in m['icons'])
+          sw=(root/'sw.js').read_text()
+          assert all('./'+p in sw for p in public if p not in ['sw.js','.nojekyll'])
+          PY
+          for file in core.js catalog.js storage.js app.js register.js sw.js; do node --check "$file"; done
+      - name: Unit regression tests
+        run: node --test tests/core.test.cjs
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium webkit
+      - name: Browser regression tests
+        run: node tests/browser.cjs
   deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-      - name: Validate static app
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Prepare public files
         run: |
-          python - <<'PY'
-          import json, pathlib, re
-          root = pathlib.Path('.')
-          required = ['index.html','manifest.webmanifest','sw.js','icon-192.png','icon-512.png','.nojekyll']
-          assert all((root / p).is_file() for p in required)
-          m = json.loads((root / 'manifest.webmanifest').read_text())
-          assert m['start_url'] == './' and m['scope'] == './'
-          assert all((root / i['src']).is_file() for i in m['icons'])
-          scripts = re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>', (root/'index.html').read_text(), re.S)
-          assert scripts
-          for i, script in enumerate(scripts):
-              pathlib.Path('/tmp/repulse-check-'+str(i)+'.js').write_text(script)
-          PY
-          for file in /tmp/repulse-check-*.js; do node --check "$file"; done
-          node --check sw.js
           mkdir -p _site
-          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png .nojekyll _site/
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
+          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png .nojekyll styles.css core.js catalog.js storage.js app.js register.js _site/
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
-      - name: Deploy
+      - uses: actions/deploy-pages@v4
         id: deployment
-        uses: actions/deploy-pages@v4
