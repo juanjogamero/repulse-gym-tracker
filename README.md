@@ -1,10 +1,10 @@
 # REPULSE | Gym Tracker
 
-Beta de evaluación v0.9. Aplicación estática local-first en español, gratuita y sin backend. [Abrir REPULSE](https://juanjogamero.github.io/repulse-gym-tracker/).
+Beta de evaluación v0.10 (candidato mobile-first). Aplicación estática local-first en español, gratuita y sin backend. [Abrir REPULSE](https://juanjogamero.github.io/repulse-gym-tracker/).
 
 ## Código
 - index.html y styles.css: estructura e interfaz.
-- catalog.js: ilustraciones y fichas originales (250 ejercicios, revisión técnica pendiente).
+- catalog.js: ilustraciones y fichas originales (262 ejercicios, revisión técnica pendiente).
 - core.js: validación, estadísticas y lógica pura.
 - storage.js: persistencia, detección de conflictos y copias.
 - app.js: flujos de aplicación.
@@ -22,3 +22,6 @@ Beta; pendiente validación manual de actualización, estrés de cuota, otros di
 
 ## Recursos visuales
 Exercise data by [RepDB (repdb.co)](https://repdb.co), [Free Tier License v1.0](https://github.com/RepDB/exercise-dataset/blob/main/LICENSE-DATA.md). 34 fichas seleccionadas, 64 WebP integrados exclusivamente para uso dentro de REPULSE. No se ofrece la base de datos como descarga independiente ni API. Los otros 228 ejercicios conservan sus esquemas originales. Clasificación muscular orientativa por familias, no validación profesional. No se utilizan animaciones premium ni derivados generativos de RepDB.
+
+## Diseño 0.10
+Interfaz móvil con jerarquía de acciones, navegación inferior con estado activo, campos numéricos de 46 px, listas compactas, buscador de ejercicios al editar rutinas y confirmación de eliminación de series completadas. Sin cambios en esquema ni origen. Referencia funcional: https://www.hevyapp.com/features/track-workouts/; diseño propio, sin copiar recursos.
