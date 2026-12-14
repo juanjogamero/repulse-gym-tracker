@@ -247,3 +247,89 @@ body.has-resume .main{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px
 /* Compact home routines and accessible visual targets. */
 .routine-preview-item .media.visual,.routine-preview-item .media.pending{width:44px;height:44px;min-height:44px}
 .routine-compact{gap:8px}.routine-compact .routine-preview{gap:3px}.routine-compact .routine-commands{margin-top:3px}
+
+/* REPULSE 0.12 — focused exercise experience, compact routines, native-like density. */
+:root{--bg:#09090b;--panel:#161619;--surface2:#222226;--field:#222226;--line:#303035;--fg:#fafafa;--muted:#a1a1aa;--soft:#263220}
+body.light{--bg:#f7f7f8;--panel:#fff;--surface2:#ededf0;--field:#f0f0f2;--line:#d6d6dc;--muted:#565660;--soft:#e6efd9}
+h1{font-size:clamp(29px,7vw,40px);font-weight:770;letter-spacing:-.043em}h2{font-size:21px;letter-spacing:-.025em}
+.stack{gap:20px}.section{gap:10px}.hero{padding:0;gap:4px}
+.notice{font-size:10px;margin-bottom:10px;color:var(--muted);max-width:65ch}
+.page-intro{gap:3px}.page-intro .eyebrow{font-size:13px}
+.week-strip{gap:8px}.week-day{min-height:60px;background:transparent;border-radius:8px;padding:5px 0}
+.week-day.today{background:var(--panel)}.week-day strong{font-size:17px}
+.home-launch{border:1px solid var(--line);border-radius:15px;padding:15px;gap:9px}
+.home-launch h2{font-size:24px}.home-launch .text-action{min-height:44px}
+.launch-kicker{font-size:10px}.home-launch .muted{font-size:13px}
+.routine-feature{padding:14px;border:1px solid var(--line);border-radius:14px;gap:9px}
+.routine-feature .routine-main{align-items:flex-start}
+.routine-feature .routine-meta{font-size:12px;color:var(--accentText);font-weight:650}
+.routine-meta span{color:var(--muted)}.routine-feature h3{font-size:20px;line-height:1.2}
+.routine-feature .routine-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:6px}
+.routine-muscles{min-width:0}.routine-muscles .exerciseanatomy{width:100%;height:auto;max-height:134px;display:block}
+.routine-exercise-list{display:grid;gap:5px;font-size:13px;color:var(--muted);line-height:1.3}
+.routine-exercise-list p:before{content:"– ";color:var(--muted)}.routine-feature .routine-commands{grid-template-columns:minmax(0,1fr);gap:7px}
+.routine-feature .primary{min-height:44px;font-size:14px;border-radius:8px}
+.routine-feature .routine-actions button{min-height:44px}
+.train-entry{gap:7px}.train-actions{gap:7px}
+.training-mode .main{padding-top:12px}
+.training-mode .activehead{padding:0;background:transparent;gap:7px;border-radius:0}
+.active-toolbar{min-height:44px}.active-toolbar .text-action{color:var(--muted);font-size:14px}
+.activehead h1{font-size:23px;font-weight:720;letter-spacing:-.035em}
+.activehead .primary{background:transparent;color:var(--accentText);border:0;min-height:44px;padding:8px 0;font-size:15px}
+.activehead .primary:disabled{opacity:.55}
+.session-time{font-size:13px;color:var(--muted)}#activeMetrics{font-size:12px}
+.activehead .bar{height:3px}
+.workout-view-switch{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);gap:8px}
+.workout-view-switch .text-action{font-size:13px}
+.workout-visual{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:2px;min-height:224px;height:clamp(220px,32vh,320px);background:#09090b;border-radius:13px;border:1px solid #25252a;overflow:hidden;padding:7px 10px;color:#ddd}
+.visual-top,.visual-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.visual-position,.visual-bottom>span{font-size:11px;color:#b9b9be;letter-spacing:0}
+button.visual-technique{background:#242429;border:0;color:#f5f5f5;padding:6px 9px;font-size:12px;min-height:44px}
+.workout-pose{display:flex;align-items:center;justify-content:center;min-height:0;height:100%;width:100%;padding:0;background:transparent;border:0;overflow:hidden}
+.workout-pose img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;filter:grayscale(1)}
+.workout-visual.art-flat img,.workout-visual.art-line img,.workout-visual.art-provisional img{filter:grayscale(1) invert(1)}
+.workout-visual.art-personal img{filter:none}
+.pose-switch{display:flex;gap:4px;flex-shrink:0}.pose-switch button{min-width:44px;min-height:44px;padding:4px;font-size:12px;background:#222227;color:#eee;border-color:transparent;border-radius:8px}
+.pose-switch .selected{color:#09090b;background:#b5f34a}
+.exercise-switcher{display:flex;align-items:flex-start;gap:9px;overflow-x:auto;max-width:100%;padding:3px 1px 5px;scrollbar-width:thin}
+.exercise-choice{width:66px;min-width:66px;display:grid;gap:4px;justify-items:center;padding:0;border:0;background:none;color:var(--muted)}
+.choice-image{position:relative;display:grid;place-items:center;overflow:hidden;width:60px;height:60px;background:#111114;border-radius:50%;border:1px solid #3b3b40}
+.choice-image img{width:100%;height:100%;object-fit:contain;filter:grayscale(1)}
+.exercise-choice.art-flat img,.exercise-choice.art-line img,.exercise-choice.art-provisional img{filter:grayscale(1) invert(1)}
+.exercise-choice.art-personal img{filter:none}
+.exercise-choice.current .choice-image{border:2px solid var(--accentText)}
+.exercise-choice.current .choice-name{color:var(--fg)}
+.choice-image i{position:absolute;bottom:2px;right:2px;background:#b5f34a;color:#131710;font-size:12px;line-height:17px;width:17px;height:17px;border-radius:50%;font-style:normal}
+.choice-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;font-size:10px;line-height:1.2;max-width:66px}
+.exercise-add{flex:none;width:60px;height:60px;background:transparent;border:1px dashed var(--line);border-radius:50%;font-size:26px;color:var(--muted);padding:0}
+.guided-exercise{padding:10px 0;background:none;border:0;border-radius:0;gap:6px;box-shadow:none}
+.guided-exercise .exercise-heading{padding:0 0 6px;gap:8px}
+.guided-exercise .exercise-heading h2{font-size:23px;letter-spacing:-.03em}
+.guided-exercise .exercise-heading .text-action{font-size:12px}
+.guided-exercise .sethead,.guided-exercise .setrow{grid-template-columns:30px minmax(48px,1fr) minmax(42px,.9fr) minmax(42px,.9fr) 44px;gap:6px}
+.guided-exercise .sethead{padding:6px 0;color:var(--muted);font-size:11px}
+.guided-exercise .setrow{min-height:47px;border-radius:8px;padding:3px 4px;background:var(--panel)}
+.guided-exercise .setrow input{height:44px;font-size:17px;background:var(--field);border-radius:6px}
+.guided-exercise .setrow.next-set{background:var(--soft)}.guided-exercise .setrow.next-set input{border-color:transparent}
+.guided-exercise .setrow.checked{background:var(--soft)}.guided-exercise .setrow button[data-action="toggleSet"]{height:44px;border-radius:50%;width:44px;justify-self:center}
+.guided-exercise .set-footer{padding-top:5px}
+.guided-exercise .advancedexercise{background:var(--panel);border-radius:10px;padding:0 9px}
+.guided-exercise .advancedexercise>summary{border:0}
+.workout-stepper{display:grid;grid-template-columns:1fr 1fr;gap:8px}.workout-stepper button{min-height:44px;font-size:14px}
+.workout-footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.workout-empty{display:grid;gap:10px;text-align:center;justify-items:center;padding:26px 8px}
+.empty-mark{font-size:30px;line-height:1;display:grid;place-items:center;border:1px dashed var(--line);width:68px;height:68px;border-radius:50%;color:var(--muted)}
+.catalogrow{gap:10px;padding:9px 0}.catalogrow h3{font-size:15px}.catalogrow .media.visual,.catalogrow .media.pending{width:58px;height:58px;min-height:58px}
+.catalogrow .text .subtle{font-size:12px}.catalog-controls{gap:5px}
+.detail-tabs{border:1px solid var(--line);border-radius:9px}
+.historyitem{border:1px solid var(--line);border-radius:12px}
+@media(max-width:720px){
+.main{padding-left:16px;padding-right:16px}.mobilehead{padding-left:16px;padding-right:16px}
+.training-mode .mobilehead,.training-mode .bottom{display:none}
+.training-mode .main{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+.training-mode .stack{gap:12px}
+.training-mode .notice{margin:0 0 6px}
+.training-mode .timer{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.bottom button{font-size:11px;min-height:56px}.bottom button svg{width:23px;height:23px}
+}
+@media(max-width:360px){.main{padding-left:12px;padding-right:12px}.guided-exercise .sethead,.guided-exercise .setrow{grid-template-columns:24px minmax(36px,1fr) minmax(40px,.85fr) minmax(40px,.85fr) 44px;gap:3px}.workout-visual{height:230px}.routine-feature h3{font-size:18px}}
