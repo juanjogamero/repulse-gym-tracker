@@ -1,6 +1,6 @@
 # REPULSE | Gym Tracker
 
-Beta de evaluación v0.10.2. Aplicación estática local-first en español, gratuita y sin backend. [Abrir REPULSE](https://juanjogamero.github.io/repulse-gym-tracker/).
+Beta de evaluación v0.11.0. Aplicación estática local-first en español, gratuita y sin backend. [Abrir REPULSE](https://juanjogamero.github.io/repulse-gym-tracker/).
 
 ## Código
 - index.html y styles.css: estructura e interfaz.
@@ -31,3 +31,5 @@ Interfaz móvil con jerarquía de acciones, navegación inferior con estado acti
 
 ### v0.10.2 — color y actualización
 240 de 262 referencias detalladas; 22 esquemas pendientes. 13 nuevas correspondencias, tres fuentes CC0 sustituidas por RepDB para reducir variación; se mantiene la distinción de ejercicios con IDs propios aunque dos movimientos sean equivalentes. Presentación monocromática en catálogo, rutina y ficha; fotos personales intactas. Open Exercise Art / Alex Mollard: https://github.com/AlexMollard/Open-Exercise-Art, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/, SVG originales con hash fijado, presentación monocromática, licencia de las ilustraciones conservada. Las ilustraciones de las distintas fuentes no tienen todavía idéntica anatomía artística. Versión visible desde atributo data-version y aviso de actualización sin recarga forzada; activación de caché solo tras descarga completa, guardado confirmado antes de recargar. Sin cambios en esquema, origen ni claves.
+### v0.11.0 — rediseño móvil
+Referencia de patrones UX: Symmetry (https://apps.apple.com/us/app/symmetry-ai-gym-workout-log/id6474446718) y análisis de flujos https://screensdesign.com/apps/symmetry-ai-gym-workout-log/. Diseño propio REPULSE, sin copiar marca, imágenes ni recursos. Inicio con semana real, rutina planificada y actividad, rutinas con miniaturas, entrenamiento con series juntas, opciones avanzadas agrupadas y reanudación persistente; fichas con guía, historial y alternativas. Paleta carbono neutral, lima de identidad, superficies y jerarquía tipográfica. Conserva funcionalidades, IDs, origen y esquema 2, así como catálogo de v0.10.2 (22 dibujos provisionales pendientes).
