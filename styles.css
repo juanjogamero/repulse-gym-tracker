@@ -243,3 +243,7 @@ body.has-resume .main{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px
 .timer{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:360px){.main{padding-left:12px;padding-right:12px}.exercise{padding:12px 9px}.sethead,.setrow{grid-template-columns:23px minmax(38px,1fr) minmax(38px,.85fr) minmax(38px,.85fr) 44px;gap:4px}.setrow input{font-size:16px}.week-days{gap:3px}.week-count{font-size:11px}.routine{padding:12px}.section-title h2{font-size:20px}}
+
+/* Compact home routines and accessible visual targets. */
+.routine-preview-item .media.visual,.routine-preview-item .media.pending{width:44px;height:44px;min-height:44px}
+.routine-compact{gap:8px}.routine-compact .routine-preview{gap:3px}.routine-compact .routine-commands{margin-top:3px}
