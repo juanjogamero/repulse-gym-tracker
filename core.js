@@ -21,6 +21,13 @@ function validateSnapshot(d,{builtinIds,days,seriesKinds}){
  return d;
 }
 
+// Only untouched, unreferenced factory templates from older builds are removed.
+function removeUnusedStarterRoutines(d){
+ const examples=[{id:1,n:'Torso A',folder:'Fuerza',ids:[1,3,6]},{id:2,n:'Pierna A',folder:'Fuerza',ids:[4,7]}];
+ if(d.starterCleanup===true)return d.routines;
+ const used=new Set(Object.values(d.plan||{}));
+ return d.routines.filter(r=>!examples.some(e=>r.id===e.id&&r.n===e.n&&r.folder===e.folder&&Array.isArray(r.ids)&&r.ids.length===e.ids.length&&r.ids.every((id,i)=>id===e.ids[i])&&Object.keys(r).every(k=>Object.hasOwn(e,k))&&!used.has(r.id)&&d.active?.n!==r.n&&!d.history.some(h=>h.n===r.n)));
+}
 function token(d){return d==null?null:typeof d.revision==='string'&&d.revision?d.revision:'legacy:'+String(d.savedAt||0)}
 function chooseSnapshot(local,stored){return stored&&(!local||(stored.savedAt||0)>=(local.savedAt||0))?stored:local}
 function nextStamp(previous,now=Date.now()){return Math.max(now,(previous||0)+1)}
@@ -29,5 +36,5 @@ function workoutTotals(active,exercises){const types=new Map(exercises.map(e=>[e
 function estimate1RM(w,r){return num(w,0,100000)&&Number.isInteger(r)&&r>=1&&r<=10?(r===1?w:w*(1+r/30)):0}
 function latestByExercise(history){const result=new Map();for(const h of history){const per=new Map();for(const r of h.records||[]){const key=r.id+':'+r.type;if(!per.has(key))per.set(key,[]);per.get(key).push(r)}for(const [key,records] of per){if(!result.has(key)||(h.finishedAt||0)>(result.get(key).session.finishedAt||0))result.set(key,{session:h,records});}}return result}
 function decodeRoutine(input){let raw=String(input??'').trim();if(raw.includes('#routine='))raw=raw.split('#routine=').at(-1);else if(raw.startsWith('REPULSE1:'))raw=raw.slice(9);else throw Error('Formato');if(!/^[A-Za-z0-9_-]+$/.test(raw)||raw.length>80000)throw Error('Formato');const text=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(raw.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));const d=JSON.parse(text);const vt=(x,max)=>str(x,max)&&x.trim().length>0;const configOK=c=>isRecord(c)&&Number.isInteger(c.sets)&&num(c.sets,1,30)&&num(c.reps,0,1000000)&&num(c.rest,0,1800);if(!isRecord(d)||d.v!==1||!vt(d.n,150)||!Array.isArray(d.items)||d.items.length<1||d.items.length>100||!d.items.every(x=>isRecord(x)&&vt(x.n,150)&&vt(x.m,80)&&vt(x.e,80)&&['peso','reps','duración'].includes(x.type)&&(x.config==null||configOK(x.config))&&(x.notes==null||str(x.notes))&&(x.grip==null||str(x.grip,100))))throw Error('Datos');return d}
-return Object.freeze({num,str,imageOK,validateSnapshot,token,chooseSnapshot,nextStamp,nextId,workoutTotals,estimate1RM,latestByExercise,decodeRoutine});
+return Object.freeze({num,str,imageOK,validateSnapshot,removeUnusedStarterRoutines,token,chooseSnapshot,nextStamp,nextId,workoutTotals,estimate1RM,latestByExercise,decodeRoutine});
 });
