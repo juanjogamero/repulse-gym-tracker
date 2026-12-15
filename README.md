@@ -52,3 +52,5 @@ Ajustes permite habilitar push, enviar prueba, confirmar recepción y activar mo
 
 ### Motivación diaria — catálogo v2 (365 días)
 365 frases originales de REPULSE. Cada suscripción conserva una posición exclusiva entre 365, asignada en la base de datos. En el día civil Europe/Madrid se calcula una permutación determinista; dos suscripciones con posiciones diferentes no comparten frase en la misma fecha, y cada posición recorre las 365 frases una vez en 365 días consecutivos. Los días pausados o sin recepción se saltan, no se reenvían; tras 365 días empieza un ciclo nuevo. Los mensajes de prueba no consumen el ciclo. No requiere actualizar la PWA ni volver a conceder permisos. Se mantiene horario 17:30 y confirmación de recepción previa, sin API externa ni datos de entrenamiento.
+
+Catálogo v3: emoji temático al final de las 365 frases y en la prueba push. Se preserva el orden y las posiciones existentes; no requiere actualización de cliente.
