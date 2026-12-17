@@ -1,0 +1,13 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const cloud=require('../cloud-checkpoint.js');
+const user='f0080000-0000-4000-8000-000000000001',device='f0080000-0000-4000-8000-000000000002';
+const snapshot=()=>({version:2,history:[{name:'fixture'}],routines:[{name:'fixture routine'}],custom:[],active:{name:'active'},media:[],progressPics:[]});
+function fake(initial=null,{fail=false,race=false,account=user}={}){let row=initial,insertions=0;return {get row(){return row},get insertions(){return insertions},auth:{getUser:async()=>({data:{user:{id:account}}})},from:()=>({select(){return this},eq(){return this},maybeSingle:async()=>({data:row}),insert:async payload=>{insertions++;if(fail)return{error:{code:'NETWORK'}};row={snapshot:JSON.parse(JSON.stringify(payload.snapshot))};return race?{error:{code:'23505'}}:{error:null};}})};}
+const args=(client,s=snapshot())=>({client,deviceId:device,expectedUserId:user,readCommitted:async()=>s,validate:d=>{if(!Array.isArray(d.history)||!Array.isArray(d.routines))throw Error('bad snapshot')}});
+test('first checkpoint preserves all local fields and verifies remote',async()=>{const s=snapshot(),before=JSON.stringify(s),c=fake();assert.deepEqual(await cloud.firstCheckpoint(args(c,s)),{status:'verified',history:1,routines:1,active:true});assert.equal(JSON.stringify(s),before);assert.deepEqual(c.row.snapshot,s);});
+test('identical snapshot retries without insertion',async()=>{const s=snapshot(),c=fake({snapshot:s});assert.equal((await cloud.firstCheckpoint(args(c,s))).status,'verified');assert.equal(c.insertions,0);});
+test('existing different snapshot never overwritten',async()=>{const c=fake({snapshot:{...snapshot(),history:[]}});assert.equal((await cloud.firstCheckpoint(args(c))).status,'conflict');assert.equal(c.insertions,0);});
+test('network error and wrong account leave local data unchanged',async()=>{const s=snapshot(),before=JSON.stringify(s);await assert.rejects(cloud.firstCheckpoint(args(fake(null,{fail:true}),s)));await assert.rejects(cloud.firstCheckpoint(args(fake(null,{account:device}),s)));assert.equal(JSON.stringify(s),before);});
+test('duplicate insertion race verifies exact contents',async()=>{assert.equal((await cloud.firstCheckpoint(args(fake(null,{race:true})))).status,'verified');});
+test('large and invalid local copies are refused, not truncated',()=>{assert.throws(()=>cloud.verifiedSnapshot({...snapshot(),version:1},()=>{}));assert.throws(()=>cloud.verifiedSnapshot({...snapshot(),media:['a'.repeat(10*1024*1024)]},()=>{}));});
+test('object order ignored but array order preserved',()=>{assert.equal(cloud.canonical({b:2,a:1}),cloud.canonical({a:1,b:2}));assert.notEqual(cloud.canonical([1,2]),cloud.canonical([2,1]));});
